@@ -19,3 +19,7 @@ def addgames(game):
 
 game = []
 addgames(game)
+
+print("\nDeine Spiele:")
+for g in game:
+    print(g["Name"], "-", g["Stunden"], "Stunden")

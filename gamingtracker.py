@@ -1,0 +1,118 @@
+
+benutzer = {}
+
+
+def registrieren():
+    name = input("Benutzername: ").strip()
+    if name == "":
+            print("Der Benutzername darf nicht leer sein.")
+            return
+    if name in benutzer:
+        print("Der Name ist schon vergeben.")
+        return
+    
+    passwort = input("Passwort: ")
+    if passwort == "":
+            print("Das Passwort darf nicht leer sein.")
+            return
+    benutzer[name] = {"Passwort": passwort, "Spiele": []}
+    
+    print("Konto erstellt!")
+
+def einloggen():
+    name = input("Benutzername: ")
+    if name == "":
+        print("Der Benutzername darf nicht leer sein.")
+        return
+    passwort = input("Passwort: ")
+    if name in benutzer and benutzer[name]["Passwort"] == passwort:
+        print(f"Willkommen, {name}!")
+        spielmenu(name)
+    if passwort == "":
+            print("Der Passwort darf nicht leer sein.")
+            return
+    else:
+        print("Benutzername oder Passwort falsch.")
+
+
+def addgames(name):
+    spielname = input("Name des Spiels: ").strip()
+    if spielname == "":
+        print("Der Name darf nicht leer sein.")
+        return
+    while True:
+        try:
+            hours = float(input("Stunden gespielt: "))
+
+            if hours >= 0:
+                break
+
+            print("Stunden dürfen nicht negativ sein.")
+
+        except ValueError:
+            print("Bitte eine gültige Zahl eingeben.")
+
+    benutzer[name]["Spiele"].append({
+        "Name": spielname,
+        "Stunden": hours
+    })
+
+    print(spielname, "hinzugefügt!")
+
+
+def zeigespiele(name):
+    spiele = benutzer[name]["Spiele"]
+
+    if len(spiele) == 0:
+        print("Du hast noch keine Spiele hinzugefügt.")
+        return
+
+    print("\nDeine Spiele:")
+
+    for spiel in spiele:
+        print(spiel["Name"], "-", spiel["Stunden"], "Stunden")
+
+
+def spielmenu(name):
+    while True:
+        print("\n--- GAME MENU ---")
+        print("1) Spiel hinzufügen")
+        print("2) Spiele anzeigen")
+        print("0) Ausloggen")
+
+        wahl = input("Deine Wahl: ")
+
+        if wahl == "1":
+            addgames(name)
+
+        elif wahl == "2":
+            zeigespiele(name)
+
+        elif wahl == "0":
+            print("Du wurdest ausgeloggt.")
+            break
+
+        else:
+            print("Ungültige Eingabe.")
+
+
+while True:
+    print("\n--- HAUPTMENÜ ---")
+    print("1) Einloggen")
+    print("2) Registrieren")
+    print("0) Beenden")
+
+    wahl = input("Deine Wahl: ")
+
+    if wahl == "1":
+        einloggen()
+
+    elif wahl == "2":
+        registrieren()
+
+    elif wahl == "0":
+        print("Programm beendet.")
+        break
+
+    else:
+        print("Ungültige Eingabe.")
