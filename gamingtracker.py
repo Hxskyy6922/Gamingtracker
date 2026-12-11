@@ -1,7 +1,8 @@
-
 benutzer = {}
 
+# Alle Definitionen hier!!!!!!!
 
+# Registrieren
 def registrieren():
     name = input("Benutzername: ").strip()
     if name == "":
@@ -19,6 +20,7 @@ def registrieren():
     
     print("Konto erstellt!")
 
+# Einloggen
 def einloggen():
     name = input("Benutzername: ")
     if name == "":
@@ -34,7 +36,7 @@ def einloggen():
     else:
         print("Benutzername oder Passwort falsch.")
 
-
+# Spiele hinzufügen
 def addgames(name):
     spielname = input("Name des Spiels: ").strip()
     if spielname == "":
@@ -59,7 +61,7 @@ def addgames(name):
 
     print(spielname, "hinzugefügt!")
 
-
+# Spiele anzeigen
 def zeigespiele(name):
     spiele = benutzer[name]["Spiele"]
 
@@ -72,7 +74,7 @@ def zeigespiele(name):
     for spiel in spiele:
         print(spiel["Name"], "-", spiel["Stunden"], "Stunden")
 
-
+# Hauptmenu
 def spielmenu(name):
     while True:
         print("\n--- GAME MENU ---")
@@ -96,23 +98,3 @@ def spielmenu(name):
             print("Ungültige Eingabe.")
 
 
-while True:
-    print("\n--- HAUPTMENÜ ---")
-    print("1) Einloggen")
-    print("2) Registrieren")
-    print("0) Beenden")
-
-    wahl = input("Deine Wahl: ")
-
-    if wahl == "1":
-        einloggen()
-
-    elif wahl == "2":
-        registrieren()
-
-    elif wahl == "0":
-        print("Programm beendet.")
-        break
-
-    else:
-        print("Ungültige Eingabe.")
