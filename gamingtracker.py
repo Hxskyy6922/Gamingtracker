@@ -98,3 +98,23 @@ def spielmenu(name):
             print("Ungültige Eingabe.")
 
 
+while True:
+    print("\n--- HAUPTMENÜ ---")
+    print("1) Einloggen")
+    print("2) Registrieren")
+    print("0) Beenden")
+
+    wahl = input("Deine Wahl: ")
+
+    if wahl == "1":
+        einloggen()
+
+    elif wahl == "2":
+        registrieren()
+
+    elif wahl == "0":
+        print("Programm beendet.")
+        break
+
+    else:
+        print("Ungültige Eingabe.")
