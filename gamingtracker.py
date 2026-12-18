@@ -50,7 +50,6 @@ def addgames(name):
         if spiel["Name"].lower() == spielname.lower():
             print("Dieses Spiel existiert bereits!")
             return
-            
     while True:
         try:
             hours = float(input("Stunden gespielt: "))
@@ -68,6 +67,40 @@ def addgames(name):
     )
 
     print(spielname, "hinzugefügt!")
+
+# Spiele löschen
+def delete_game(name):
+    spiele = benutzer[name]["Spiele"]
+
+    if len(spiele) == 0:
+        print("Du hast noch keine Spiele hinzugefügt.")
+        return
+
+    print("\n--- SPIEL LÖSCHEN ---")
+
+    for i, spiel in enumerate(spiele):
+        print(f"{i + 1}) {spiel['Name']}")
+
+    try:
+        wahl = int(input("Welches Spiel möchtest du löschen? ")) - 1
+
+        if wahl < 0 or wahl >= len(spiele):
+            print("Ungültige Auswahl.")
+            return
+
+    except ValueError:
+        print("Bitte eine Zahl eingeben.")
+        return
+
+    bestaetigung = input(
+        f"Möchtest du {spiele[wahl]['Name']} wirklich löschen? (ja/nein): "
+    ).lower()
+
+    if bestaetigung == "ja":
+        geloescht = spiele.pop(wahl)
+        print(geloescht["Name"], "wurde gelöscht!")
+    else:
+        print("Löschen abgebrochen.")
 
 
 # KD rechner
