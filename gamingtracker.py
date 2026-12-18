@@ -45,6 +45,12 @@ def addgames(name):
     if spielname == "":
         print("Der Name darf nicht leer sein.")
         return
+
+    for spiel in benutzer[name]["Spiele"]:
+        if spiel["Name"].lower() == spielname.lower():
+            print("Dieses Spiel existiert bereits!")
+            return
+            
     while True:
         try:
             hours = float(input("Stunden gespielt: "))
