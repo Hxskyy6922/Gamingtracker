@@ -2,23 +2,25 @@ benutzer = {}
 
 # Alle Definitionen hier!!!!!!!
 
+
 # Registrieren
 def registrieren():
     name = input("Benutzername: ").strip()
     if name == "":
-            print("Der Benutzername darf nicht leer sein.")
-            return
+        print("Der Benutzername darf nicht leer sein.")
+        return
     if name in benutzer:
         print("Der Name ist schon vergeben.")
         return
-    
+
     passwort = input("Passwort: ")
     if passwort == "":
-            print("Das Passwort darf nicht leer sein.")
-            return
+        print("Das Passwort darf nicht leer sein.")
+        return
     benutzer[name] = {"Passwort": passwort, "Spiele": []}
-    
+
     print("Konto erstellt!")
+
 
 # Einloggen
 def einloggen():
@@ -31,10 +33,11 @@ def einloggen():
         print(f"Willkommen, {name}!")
         spielmenu(name)
     if passwort == "":
-            print("Der Passwort darf nicht leer sein.")
-            return
+        print("Der Passwort darf nicht leer sein.")
+        return
     else:
         print("Benutzername oder Passwort falsch.")
+
 
 # Spiele hinzufügen
 def addgames(name):
@@ -54,12 +57,55 @@ def addgames(name):
         except ValueError:
             print("Bitte eine gültige Zahl eingeben.")
 
-    benutzer[name]["Spiele"].append({
-        "Name": spielname,
-        "Stunden": hours
-    })
+    benutzer[name]["Spiele"].append(
+        {"Name": spielname, "Stunden": hours, "Kills": 0, "Deaths": 0}
+    )
 
     print(spielname, "hinzugefügt!")
+
+
+# KD rechner
+def kd_rechner(name):
+    spiele = benutzer[name]["Spiele"]
+
+    if len(spiele) == 0:
+        print("Du hast noch keine Spiele hinzugefügt.")
+        return
+
+    print("\n--- KD RECHNER ---")
+
+    for i, spiel in enumerate(spiele):
+        print(f"{i + 1}) {spiel['Name']}")
+
+    try:
+        wahl = int(input("Wähle ein Spiel: ")) - 1
+
+        if wahl < 0 or wahl > len(spiele):
+            print("Ungültige Auswahl.")
+            return
+
+    except ValueError:
+        print("Bitte eine Zahl eingeben.")
+        return
+
+    spiel = spiele[wahl]
+
+    kills = int(input("Kills: "))
+    deaths = int(input("Deaths: "))
+
+    spiel["Kills"] += kills
+    spiel["Deaths"] += deaths
+
+    if spiel["Deaths"] == 0:
+        kd = "Unendlich" if spiel["Kills"] > 0 else "Nicht defeniert"
+    else:
+        kd = round(spiel["Kills"] / spiel["Deaths"], 2)
+
+    print(f"\n--- {spiel['Name']} ---")
+    print(f"Gesamtkills: {spiel['Kills']}")
+    print(f"Gesamttode: {spiel['Deaths']}")
+    print(f"Deine KD: {kd}")
+
 
 # Spiele anzeigen
 def zeigespiele(name):
@@ -72,7 +118,19 @@ def zeigespiele(name):
     print("\nDeine Spiele:")
 
     for spiel in spiele:
-        print(spiel["Name"], "-", spiel["Stunden"], "Stunden")
+        print(
+            spiel["Name"],
+            "-",
+            spiel["Stunden"],
+            "Stunden",
+            "-",
+            "Kills :",
+            spiel["Kills"],
+            "-",
+            "Tode :",
+            spiel["Deaths"],
+        )
+
 
 # Hauptmenu
 def spielmenu(name):
@@ -80,6 +138,7 @@ def spielmenu(name):
         print("\n--- GAME MENU ---")
         print("1) Spiel hinzufügen")
         print("2) Spiele anzeigen")
+        print("3) KD Rechner")
         print("0) Ausloggen")
 
         wahl = input("Deine Wahl: ")
@@ -89,6 +148,9 @@ def spielmenu(name):
 
         elif wahl == "2":
             zeigespiele(name)
+
+        elif wahl == "3":
+            kd_rechner(name)
 
         elif wahl == "0":
             print("Du wurdest ausgeloggt.")
