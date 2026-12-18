@@ -178,6 +178,7 @@ def spielmenu(name):
         print("1) Spiel hinzufügen")
         print("2) Spiele anzeigen")
         print("3) KD Rechner")
+        print("4) Spiel löschen")
         print("0) Ausloggen")
 
         wahl = input("Deine Wahl: ")
@@ -190,6 +191,9 @@ def spielmenu(name):
 
         elif wahl == "3":
             kd_rechner(name)
+
+        elif wahl == "4":
+            delete_game(name)
 
         elif wahl == "0":
             print("Du wurdest ausgeloggt.")
