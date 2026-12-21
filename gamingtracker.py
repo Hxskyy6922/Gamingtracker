@@ -20,8 +20,9 @@ def registrieren():
     benutzer[name] = {"Passwort": passwort, "Spiele": []}
 
     print("Konto erstellt!")
-
-
+    if name in benutzer and benutzer[name]["Passwort"] == passwort:
+           print(f"Willkommen, {name}!")
+           spielmenu(name)
 # Einloggen
 def einloggen():
     name = input("Benutzername: ")
