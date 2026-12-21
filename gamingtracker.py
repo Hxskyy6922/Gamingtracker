@@ -1,7 +1,26 @@
-benutzer = {}
+
 
 # Alle Definitionen hier!!!!!!!
+#Speicher System
+import json
 
+file_name = "system.txt"
+
+def save_value():
+    with open(file_name, "w", encoding="utf-8") as f:
+        json.dump(benutzer, f, indent=4, ensure_ascii=False)
+    print("Daten gespeichert!")
+
+
+def load_value():
+    try:
+        with open(file_name, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+benutzer = load_value()
 
 # Registrieren
 def registrieren():
@@ -18,6 +37,7 @@ def registrieren():
         print("Das Passwort darf nicht leer sein.")
         return
     benutzer[name] = {"Passwort": passwort, "Spiele": []}
+    save_value()
 
     print("Konto erstellt!")
     if name in benutzer and benutzer[name]["Passwort"] == passwort:
@@ -66,6 +86,7 @@ def addgames(name):
     benutzer[name]["Spiele"].append(
         {"Name": spielname, "Stunden": hours, "Kills": 0, "Deaths": 0}
     )
+    save_value()
 
     print(spielname, "hinzugefügt!")
 
@@ -224,3 +245,8 @@ while True:
 
     else:
         print("Ungültige Eingabe.")
+
+
+
+
+   
